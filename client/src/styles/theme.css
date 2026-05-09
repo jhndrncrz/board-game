@@ -1,0 +1,115 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(0, 0, 0, 0.12);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  --glass-blur: 12px;
+  
+  --primary-gradient: linear-gradient(135deg, var(--mantine-color-indigo-light) 0%, var(--mantine-color-indigo-filled) 100%);
+  --success-gradient: linear-gradient(135deg, var(--mantine-color-teal-light) 0%, var(--mantine-color-teal-filled) 100%);
+  --danger-gradient: linear-gradient(135deg, var(--mantine-color-red-light) 0%, var(--mantine-color-red-filled) 100%);
+}
+
+[data-mantine-color-scheme='dark'] {
+  --glass-bg: rgba(26, 27, 30, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Glass panel is now mostly handled by Card theme, 
+   but we keep the utility for non-Mantine elements */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--mantine-radius-lg);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  background: light-dark(rgba(240, 240, 240, 0.85), rgba(54, 56, 60, 0.85));
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2);
+}
+
+.playable-glow {
+  box-shadow: 0 0 0.9375rem var(--mantine-color-indigo-light-color);
+  border-color: var(--mantine-color-indigo-light) !important;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.ready-glow {
+  box-shadow: 0 0 0.9375rem var(--mantine-color-teal-light-color);
+  border-color: var(--mantine-color-teal-light) !important;
+  animation: pulse-ready 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0.3125rem var(--mantine-color-indigo-light-color); }
+  50% { box-shadow: 0 0 1.25rem var(--mantine-color-indigo-light-color); }
+  100% { box-shadow: 0 0 0.3125rem var(--mantine-color-indigo-light-color); }
+}
+
+@keyframes pulse-ready {
+  0% { box-shadow: 0 0 0.3125rem var(--mantine-color-teal-light-color); opacity: 0.6; }
+  50% { box-shadow: 0 0 0.9375rem var(--mantine-color-teal-light-color); opacity: 1; }
+  100% { box-shadow: 0 0 0.3125rem var(--mantine-color-teal-light-color); opacity: 0.6; }
+}
+
+.stability-critical {
+  box-shadow: 0 0 1.25rem var(--mantine-color-red-light-color);
+  animation: critical-shake 0.5s infinite;
+}
+
+@keyframes critical-shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-0.125rem); }
+  50% { transform: translateX(0.125rem); }
+  75% { transform: translateX(-0.125rem); }
+  100% { transform: translateX(0); }
+}
+
+body {
+  margin: 0;
+  background-color: var(--mantine-color-body);
+  font-family: var(--mantine-font-family);
+  color: var(--mantine-color-text);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Scrollbar styling using light-dark() CSS function */
+::-webkit-scrollbar { width: 0.375rem; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  background: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)); 
+  border-radius: 0.625rem; 
+}
+::-webkit-scrollbar-thumb:hover { 
+  background: light-dark(rgba(0, 0, 0, 0.25), rgba(255, 255, 255, 0.25)); 
+}
+
+.countdown-animate {
+  animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+@keyframes countdown-pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}

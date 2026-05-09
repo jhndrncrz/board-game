@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A real-time multiplayer strategy board game about global cooperation and sustainability." />
+    <meta name="theme-color" id="theme-color-meta" content="#1a1b1e" />
+    <script>
+      (function () {
+        try {
+          var storageKey = 'board-game-color-scheme';
+          var storedScheme = localStorage.getItem(storageKey);
+          var colorScheme = storedScheme === 'light' || storedScheme === 'dark' ? storedScheme : 'dark';
+          var root = document.documentElement;
+          root.setAttribute('data-mantine-color-scheme', colorScheme);
+          root.style.colorScheme = colorScheme;
+
+          var themeColorMeta = document.getElementById('theme-color-meta');
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', colorScheme === 'dark' ? '#1a1b1e' : '#f8fbff');
+          }
+        } catch (error) {
+          // Ignore storage or DOM access errors and fall back to Mantine defaults.
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet" />
+    <title>Global Accord — Multiplayer Board Game</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
